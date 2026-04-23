@@ -1,38 +1,348 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+.site {
   min-height: 100vh;
+  background: #050505;
+  color: #f3f3f3;
+  display: flex;
+  flex-direction: column;
+}
+
+.top-nav {
+  padding: 1.75rem 2.25rem 1.25rem;
+  border-bottom: 1px solid #1d1d1d;
+}
+
+.artist-name {
+  margin: 0.2rem 0 0;
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  font-family: 'Fjalla One', 'Arial Narrow', Arial, sans-serif;
+  text-transform: uppercase;
+}
+
+.brand-logo {
+  display: block;
+  margin: 0 auto;
+  max-width: min(320px, 72vw);
+}
+
+.nav-list {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.nav-list a {
+  color: #f3f3f3;
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding-bottom: 0.15rem;
+  font-family: 'Fjalla One', 'Arial Narrow', Arial, sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.nav-list a:hover,
+.nav-list a.active {
+  text-decoration: underline;
+}
+
+.page-wrap {
+  width: min(840px, 94vw);
+  margin: 0 auto;
+  padding: 2.75rem 0 2rem;
+  flex: 1;
+}
+
+.hero-page,
+.content-page {
   display: flex;
   flex-direction: column;
   align-items: center;
+  text-align: left;
+}
+
+.page-title {
+  margin: 0 0 1.25rem;
+  font-size: 1.6rem;
+  font-weight: 500;
+  font-family: 'Fjalla One', 'Arial Narrow', Arial, sans-serif;
+  text-transform: uppercase;
+}
+
+.hero-image {
+  width: min(760px, 94vw);
+  border: 1px solid #2a2a2a;
+}
+
+.album-image {
+  width: min(320px, 92vw);
+  border: 1px solid #2a2a2a;
+  margin-bottom: 1.5rem;
+}
+
+.music-list {
+  width: min(920px, 96vw);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.music-item {
+  display: grid;
+  grid-template-columns: minmax(180px, 280px) 1fr;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1.2rem;
+}
+
+.music-item-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border: 1px solid #2a2a2a;
+}
+
+.music-item-content {
+  min-width: 0;
+}
+
+.music-list h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.music-list a {
+  color: #f3f3f3;
+  font-size: 0.88rem;
+}
+
+.video-grid {
+  width: min(980px, 96vw);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.video-card {
+  border: 1px solid #2a2a2a;
+  background: #0d0d0d;
+  padding: 0.9rem;
+}
+
+.video-card:nth-child(1),
+.video-card:nth-child(4) {
+  grid-column: 1 / -1;
+}
+
+.video-thumb-link {
+  position: relative;
+  display: block;
+  color: inherit;
+}
+
+.video-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid #202020;
+  display: block;
+}
+
+.video-play-pill {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  background: rgba(0, 0, 0, 0.72);
+  border: 1px solid #9b9b9b;
+  color: #f8f8f8;
+  padding: 0.25rem 0.55rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+
+.video-card h3 {
+  margin: 0.75rem 0 0.45rem;
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+
+.video-card a {
+  color: #e3e3e3;
+  font-size: 0.84rem;
+}
+
+.action-button {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  min-height: 42px;
+  padding: 0.55rem 1rem;
+  border: 1px solid #8e8e8e;
+  background: #111;
+  color: #f3f3f3;
+  text-decoration: none;
+  font-family: 'Fjalla One', 'Arial Narrow', Arial, sans-serif;
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: background 140ms ease, border-color 140ms ease, transform 140ms ease;
 }
 
-.App-link {
-  color: #61dafb;
+.action-button:hover {
+  background: #1e1e1e;
+  border-color: #c6c6c6;
+  transform: translateY(-1px);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.contact-form {
+  width: min(460px, 92vw);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.contact-form label {
+  font-size: 0.95rem;
+}
+
+.contact-form input {
+  background: transparent;
+  border: 1px solid #484848;
+  color: #f3f3f3;
+  padding: 0.65rem 0.7rem;
+  font: inherit;
+}
+
+.contact-form input:focus {
+  outline: 1px solid #d6d6d6;
+  border-color: #d6d6d6;
+}
+
+.contact-form button {
+  margin-top: 0.35rem;
+  align-self: flex-start;
+  background: transparent;
+  border: 1px solid #8a8a8a;
+  color: #f3f3f3;
+  padding: 0.6rem 1.1rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.contact-form button:hover {
+  background: #171717;
+}
+
+.captcha-note {
+  width: min(460px, 92vw);
+  margin: 1.25rem 0 0;
+  color: #b8b8b8;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.cta-link {
+  margin: 0 0 1rem;
+}
+
+.cta-link:hover {
+  background: #1e1e1e;
+}
+
+.tour-list {
+  width: min(920px, 96vw);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tour-item {
+  border: 1px solid #2a2a2a;
+  background: #0d0d0d;
+  padding: 0.9rem;
+}
+
+.tour-item-image {
+  width: 100%;
+  border: 1px solid #242424;
+  margin-bottom: 0.9rem;
+  display: block;
+}
+
+.tour-item-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.tour-item h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.social-list {
+  margin: 0;
+  padding: 0.8rem 1rem 0;
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 0.95rem;
+  flex-wrap: wrap;
+}
+
+.social-list a {
+  color: #cfcfcf;
+  font-size: 0.85rem;
+}
+
+.site-footer {
+  text-align: center;
+  padding: 0.7rem 1rem 1.2rem;
+  color: #cbcbcb;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  .top-nav {
+    padding-inline: 1rem;
   }
-  to {
-    transform: rotate(360deg);
+
+  .nav-list {
+    gap: 0.7rem;
+  }
+
+  .video-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .music-item {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .tour-item {
+    padding: 0.75rem;
+  }
+
+  .tour-item-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .video-card:nth-child(1),
+  .video-card:nth-child(4) {
+    grid-column: auto;
   }
 }
